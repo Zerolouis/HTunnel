@@ -1,0 +1,29 @@
+listen: "127.0.0.1:22222"
+host_key_path: "host_ed25519.key"
+state_path: "state.db"
+limits:
+  max_sessions_per_device: 4
+  max_channels_per_session: 64
+  bulk_total_mbps: 80
+  max_pending_handshakes: 32
+  handshake_timeout: 10s
+  max_udp_sessions_per_device: 32
+  udp_idle_timeout: 90s
+groups: []
+services:
+  - id: mc-main
+    name: 本地游戏
+    kind: minecraft
+    protocol: tcp
+    target: "127.0.0.1:25565"
+    default_local_port: 25565
+    lane: game
+    port_policy: preferred
+  - id: voice
+    name: 本地语音
+    kind: generic
+    protocol: udp
+    target: "127.0.0.1:24454"
+    default_local_port: 24454
+    lane: voice
+    port_policy: fixed

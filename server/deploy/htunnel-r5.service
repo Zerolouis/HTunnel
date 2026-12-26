@@ -1,0 +1,20 @@
+[Unit]
+Description=HTunnel R5 acceptance server
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/htunnel-r5
+ExecStart=%h/.local/share/htunnel-r5/tunnelsrv serve
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=10s
+UMask=0077
+NoNewPrivileges=yes
+LimitCORE=0
+TasksMax=128
+MemoryMax=256M
+
+[Install]
+WantedBy=default.target

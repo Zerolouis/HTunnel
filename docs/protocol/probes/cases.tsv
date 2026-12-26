@@ -1,0 +1,12 @@
+hello	0	{"jsonrpc":"2.0","id":1,"method":"hello","params":{"version":1}}
+fragment	0	{"jsonrpc":"2.0","id":"中文-42","method":"hello","params":{"version":1}}
+version	-32001	{"jsonrpc":"2.0","id":3,"method":"hello","params":{"version":2}}
+first	-32002	{"jsonrpc":"2.0","id":4,"method":"status.get"}
+malformed	-32700	{
+params	-32602	{"jsonrpc":"2.0","id":6,"method":"hello","params":{"version":"bad"}}
+invalid	-32600	{"jsonrpc":"1.0","id":7,"method":"hello"}
+status	0	{"jsonrpc":"2.0","id":8,"method":"status.get"}
+unknown	-32601	{"jsonrpc":"2.0","id":9,"method":"not.supported"}
+oversize	close	262145
+zero	close	0
+truncated	close	3

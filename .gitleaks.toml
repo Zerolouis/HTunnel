@@ -1,0 +1,10 @@
+title = "HTunnel public source checks"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "htunnel-config"
+description = "Shared HTunnel configuration or registration link"
+regex = '''(?i)htunnel://(?:v2/[a-z0-9_-]{24,}|v1\?(?:[^\s"'<>]*&)?i=[a-z0-9_-]{24,})'''
+keywords = ["htunnel://"]
